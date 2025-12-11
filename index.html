@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aira’s Laundry Services</title>
+  <style>
+    /* ===== Global Styles ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f5f9ff;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #5aa6f2;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      margin-top: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #003366;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      background: linear-gradient(rgba(0, 72, 128, 0.5), rgba(0, 72, 128, 0.5)),
+      url('https://images.unsplash.com/photo-1581579186989-5ec3d47a2a94?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 1.3em;
+      margin-bottom: 25px;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      border: none;
+      background-color: #ffcc00;
+      color: #004080;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .hero button:hover {
+      background-color: #ffd633;
+      transform: scale(1.05);
+    }
+
+    /* ===== Sections ===== */
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      animation: fadeUp 1s ease-in-out;
+    }
+
+    h2 {
+      font-size: 2em;
+      color: #004080;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Services ===== */
+    .services {
+      background-color: #e8f4ff;
+    }
+
+    .service-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .service {
+      background-color: white;
+      padding: 25px;
+      width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .service h3 {
+      color: #0073e6;
+      margin-bottom: 10px;
+    }
+
+    /* ===== Gallery ===== */
+    .gallery {
+      background-color: #ffffff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+      padding: 0 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    /* ===== About ===== */
+    .about p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1em;
+      line-height: 1.8;
+    }
+
+    /* ===== Contact ===== */
+    .contact {
+      background-color: #e8f4ff;
+      padding-bottom: 60px;
+    }
+
+    .contact p {
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9em;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2em;
+      }
+      .service-list {
+        flex-direction: column;
+        align-items: center;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Aira’s Laundry Services</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Clean Clothes, Fresh Start</h1>
+    <p>Making laundry day easy, fast, and affordable for everyone.</p>
+    <button>Book Now</button>
+  </section>
+
+  <section class="services">
+    <h2>Our Services</h2>
+    <div class="service-list">
+      <div class="service">
+        <h3>🧺 Wash & Fold</h3>
+        <p>Professional washing and folding services for your everyday clothes.</p>
+      </div>
+      <div class="service">
+        <h3>👔 Dry Cleaning</h3>
+        <p>Delicate care for formal wear and sensitive fabrics.</p>
+      </div>
+      <div class="service">
+        <h3>🧼 Ironing</h3>
+        <p>Keep your clothes crisp and neat with expert ironing.</p>
+      </div>
+      <div class="service">
+        <h3>🚚 Pickup & Delivery</h3>
+        <p>We pick up and deliver your clothes for free—saving you time!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>Our Gallery</h2>
+    <div class="gallery-grid">
+      <img src="c:\Users\User\Downloads\592072760_2009003923278553_5795540455642569725_n.jpg" alt="Laundry shop">
+      <img src="c:\Users\User\Downloads\594016712_4050603711916742_7335027854889160015_n.jpg" alt="Washing machine">
+      <img src="c:\Users\User\Downloads\526408477_24047936498167752_4635180954374691343_n (1).jpg" alt="Folded clothes">
+
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>About Us</h2>
+    <p>
+      Aira’s Laundry Services is your trusted neighborhood laundry partner.
+      Our mission is to make your life easier with reliable, affordable, and high-quality laundry care.  
+      We believe everyone deserves the comfort of fresh, clean clothes every day.
+    </p>
+  </section>
+
+  <section class="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Purok 7, Madrid, Surigao del Sur</p>
+    <p>📞 0950 953 5863</p>
+    <p>🕒 Open Hours: 7 AM – 7 PM</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Aira’s Laundry Services | Web Design Project (Non-Functional)</p>
+  </footer>
+
+</body>
+</html>
